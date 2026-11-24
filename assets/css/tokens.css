@@ -1,81 +1,80 @@
-/* Design tokens. Every colour and font in the site is declared here, from North Star Brand Guide v1.0.
-   Palette: Drive Orange #FE6E02, Charcoal #1E1E1E, Cream #FFFAF2, neutral scale. Type: Montserrat ExtraBold Italic, Cabin. */
+/* Design tokens. Every colour and font in the site is declared here.
+   Measured from the live northstardrivingacademy.com on 24 Nov 2026: cream #FAF4EB, tan #F3EADC, charcoal #303030 and #181818, Drive Orange #FE6A01.
+   Type: Poppins ExtraBold Italic for headings and buttons, Public Sans for body, Cabin for the menu and footer. */
 
-@font-face {
-  font-family: "Montserrat";
-  font-style: italic;
-  font-weight: 800;
-  font-display: swap;
-  src: url("../fonts/montserrat-800-italic-latin.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: "Cabin";
-  font-style: normal;
-  font-weight: 400 700;
-  font-display: swap;
-  src: url("../fonts/cabin-latin.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
+@font-face { font-family: "Poppins"; font-style: italic; font-weight: 800; font-display: swap; src: url("../fonts/poppins-800-italic-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Poppins"; font-style: normal; font-weight: 700; font-display: swap; src: url("../fonts/poppins-700-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Poppins"; font-style: normal; font-weight: 600; font-display: swap; src: url("../fonts/poppins-600-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Public Sans"; font-style: normal; font-weight: 400 600; font-display: swap; src: url("../fonts/public-sans-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Cabin"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("../fonts/cabin-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 
 :root {
-  /* spacing: the brand's 4-point grid */
+  /* spacing: 4-point grid */
   --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px;
   --space-xl: 32px; --space-2xl: 48px; --space-3xl: 64px; --space-4xl: 96px;
 
   /* type scale */
-  --text-xs: 0.875rem; --text-sm: 0.9375rem; --text-md: 1.125rem; --text-lg: 1.375rem; --text-xl: 1.625rem;
-  --text-title: clamp(1.375rem, 0.8vw + 1.05rem, 1.75rem);
-  --text-section: clamp(2.125rem, 2.4vw + 1rem, 3.25rem);
-  --text-display-s: clamp(2.25rem, 3.4vw + 0.8rem, 3.75rem);
-  --text-display: clamp(2.5rem, 4.2vw + 0.8rem, 4.5rem);
+  --text-xs: 0.8125rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.125rem; --text-xl: 1.5rem;
+  --text-title: clamp(1.125rem, 0.4vw + 1rem, 1.375rem);
+  --text-section: clamp(2rem, 1.8vw + 1.3rem, 2.75rem);
+  --text-display-s: clamp(2.25rem, 3vw + 1rem, 3.5rem);
+  --text-display: clamp(2.5rem, 3.4vw + 1.1rem, 4rem);
   --text-price: clamp(1.75rem, 1.2vw + 1.3rem, 2.5rem);
-  --text-lead: clamp(1.1875rem, 0.4vw + 1.05rem, 1.375rem);
+  --text-lead: clamp(1.0625rem, 0.3vw + 1rem, 1.25rem);
 
   /* motion */
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-in: cubic-bezier(0.7, 0, 0.84, 0); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
   --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms;
 
-  /* colour: surfaces */
-  --color-paper: #FFFAF2;
-  --color-paper-2: #F6F1E7;
-  --color-paper-3: #EDEDED;
-  --color-night: #1E1E1E;
+  /* colour: surfaces. Cream is the page, white is cards and one band, tan is the accent band */
+  --color-paper: #FAF4EB;
+  --color-paper-2: #F3EADC;
+  --color-paper-3: #E8E8E8;
+  --color-white: #FFFFFF;
+  --color-night: #303030;
+  --color-night-2: #3D3D3D;
+  --color-footer: #181818;
   /* colour: ink */
-  --color-ink: #1E1E1E;
-  --color-ink-2: #444444;
-  --color-muted: #696969;
-  --color-on-night: #FFFAF2;
-  --color-on-night-2: #D2D2D2;
+  --color-ink: #181818;
+  --color-heading: #303030;
+  --color-ink-2: #555555;
+  --color-muted: #6B6964;
+  --color-on-night: #FFFFFF;
+  --color-on-night-2: #D9D5CE;
   /* colour: lines */
-  --color-rule: #EDEDED;
-  --color-rule-strong: #B4B4B4;
-  /* colour: the one signal */
-  --color-accent: #FE6E02;
-  --color-accent-hover: #FF8A33;
-  --color-accent-ink: #1E1E1E;
+  --color-rule: #E4DBCC;
+  --color-rule-strong: #CECECE;
+  /* colour: the one signal. Orange is a fill with dark text. Small orange text on light surfaces uses the deeper
+     accent-text (4.5 to 1 on cream, tan and white); full orange is text only on the dark bands (4.6 to 1). */
+  --color-accent: #FE6A01;
+  --color-accent-hover: #E85F00;
+  --color-accent-ink: #181818;
+  --color-accent-text: #B24A01;
   /* colour: focus rings need 3:1, so they are charcoal on light surfaces and orange on charcoal */
-  --color-focus: #1E1E1E;
-  --color-focus-night: #FE6E02;
+  --color-focus: #181818;
+  --color-focus-night: #FE6A01;
   /* colour: status, never colour alone */
   --color-error: #C62828;
   --color-success: #1B6E37;
 
   /* fonts */
-  --font-display: "Montserrat", "Arial Black", system-ui, sans-serif;
-  --font-body: "Cabin", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Poppins", "Arial Black", system-ui, sans-serif;
+  --font-body: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-ui: "Cabin", system-ui, -apple-system, "Segoe UI", sans-serif;
 
-  /* shape: brand radii, flat surfaces */
-  --radius-sm: 8px; --radius-control: 14px; --radius-card: 24px; --radius-pill: 999px;
-  --line: 2px;
+  /* shape: pills for buttons and chips, 22px cards, 18px number squares */
+  --radius-sm: 8px; --radius-control: 14px; --radius-card: 22px; --radius-square: 18px; --radius-pill: 999px;
+  --line: 2px; --hair: 1px;
+  --shadow-sm: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
 
-  /* layout: 12 columns, 120px margins at 1440 */
-  --container: 1200px; --gutter: 48px; --gap-columns: 24px;
-  --section-pad: 64px;
+  /* layout */
+  --container: 1152px; --gutter: 32px; --gap-columns: 24px;
+  --section-pad: 80px;
   --header-h: 72px;
 
   /* stacking */
   --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500;
 }
-@media (max-width: 60rem) { :root { --gutter: 24px; --section-pad: 48px; --header-h: 64px; } }
-@media (max-width: 40rem) { :root { --gutter: 20px; --gap-columns: 16px; --section-pad: 40px; } }
+@media (max-width: 60rem) { :root { --gutter: 24px; --section-pad: 56px; --header-h: 64px; } }
+@media (max-width: 40rem) { :root { --gutter: 20px; --gap-columns: 16px; --section-pad: 48px; } }

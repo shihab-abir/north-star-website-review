@@ -71,7 +71,8 @@
     var status = $('.form__status', form);
     function fieldValid(el) {
       var ok = el.checkValidity();
-      if (ok) { el.removeAttribute('aria-invalid'); } else { el.setAttribute('aria-invalid', 'true'); }
+      var host = el.type === 'radio' ? el.closest('.choices') : el;
+      if (ok) { el.removeAttribute('aria-invalid'); if (host !== el) host.removeAttribute('aria-invalid'); } else { el.setAttribute('aria-invalid', 'true'); if (host !== el) host.setAttribute('aria-invalid', 'true'); }
       return ok;
     }
     $$('input, select, textarea', form).forEach(function (el) {
@@ -105,6 +106,24 @@
     Array.prototype.some.call(topicSelect.options, function (o) { if (o.value === topic) { topicSelect.value = topic; return true; } return false; });
   }
 
+  /* the road challenge opens in a dialog once Play is pressed; without scripting the Play link opens the game page */
+  $$('[data-play]').forEach(function (play) {
+    var dlg = $('.game-modal');
+    if (!dlg || !dlg.showModal) return;
+    play.addEventListener('click', function (e) {
+      e.preventDefault();
+      if (!$('iframe', dlg)) {
+        var f = document.createElement('iframe');
+        f.src = play.getAttribute('href'); f.title = 'Texas Road Challenge';
+        dlg.appendChild(f);
+      }
+      dlg.showModal();
+    });
+    $('.game-modal__close', dlg).addEventListener('click', function () { dlg.close(); });
+    dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener('close', function () { var f = $('iframe', dlg); if (f) f.parentNode.removeChild(f); });
+  });
+
   /* ------------------------------------------------------------ booking
      A working prototype of the three-step flow. Availability is generated here as a sample;
      the real calendar and the card form plug in where the comments say so. */
@@ -134,6 +153,7 @@
       if (i === n) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current');
       if (i < n) li.setAttribute('data-done', ''); else li.removeAttribute('data-done');
     });
+    $('.summary__action').hidden = n !== 0;
     var h = $('h2', steps[n]);
     if (h && !quiet) { h.tabIndex = -1; h.focus({ preventScroll: false }); }
   }
