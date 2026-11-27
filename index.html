@@ -110,7 +110,8 @@
   <div class="container">
     <ul class="facts__list">
       <li><strong>Free pickup</strong><span>15 miles around North Richland Hills</span></li>
-      <li><strong>Licensed one-on-one</strong><span>Every lesson is private, for your comfort</span></li>
+      <li><strong>One-on-One</strong><span>Every lesson is private, for your comfort</span></li>
+      <li><strong>7 Days</strong><span>Open daily, 8 AM to 7 PM</span></li>
     </ul>
   </div>
 </section>
@@ -187,7 +188,7 @@
   </div>
 </section>
 
-<section class="night band" aria-labelledby="rc-h">
+<section class="band" aria-labelledby="rc-h">
   <div class="container band__in">
     <h2 id="rc-h">Think you know Texas roads? <span>Play the free Texas Road Challenge.</span></h2>
     <a class="btn btn--go" href="road-challenge.html">Play now</a>
@@ -195,41 +196,41 @@
 </section>
 
 <section class="sec" aria-labelledby="how-h">
-  <div class="container split split--even">
-    <div class="stack">
-      <div>
-        <p class="eyebrow"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-star"/></svg>How it works</p>
-        <h2 id="how-h">Book in three steps</h2>
-      </div>
+  <div class="container stack">
+    <div>
+      <p class="eyebrow"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-star"/></svg>How it works</p>
+      <h2 id="how-h">Book in three steps</h2>
+    </div>
+    <div class="how">
       <ol class="cards cards--col">
         <li class="card"><span class="card__num" aria-hidden="true">1</span><h3>Choose a lesson</h3><p>Pick the lesson or package that fits. The booking page shows what each one includes and what it costs.</p></li>
         <li class="card"><span class="card__num" aria-hidden="true">2</span><h3>Pick a day and time</h3><p>Choose an open date and a start time. If none suit you, tell us your times and we will work around them.</p></li>
         <li class="card"><span class="card__num" aria-hidden="true">3</span><h3>We come to you</h3><p>Your instructor picks you up within 15 miles of North Richland Hills at no charge, and drops you home after.</p></li>
       </ol>
-      <div class="btn-row"><a class="btn btn--go" href="book.html">Book a lesson</a></div>
+      <!-- Captions: add <track kind="captions" src="assets/video/how-to-book.vtt" srclang="en" label="English"> inside the video. -->
+      <div class="video-slot video-slot--live">
+        <video controls playsinline preload="metadata" poster="assets/img/how-to-book-poster.jpg"><source src="assets/video/how-to-book.mp4" type="video/mp4"></video>
+      </div>
     </div>
-    <!-- Tutorial video: replace the placeholder with
-         <video controls preload="metadata" poster="assets/img/booking-poster.jpg"><source src="assets/video/how-to-book.mp4" type="video/mp4"></video>
-         and keep it inside this .video-slot. Add captions with a <track> element. -->
-    <div class="video-slot video-slot--light" role="img" aria-label="Space for a video on how to book">
-      <span class="video-slot__play" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-play"/></svg></span>
-      <p class="video-slot__cap">A video on how to book goes here.</p>
-    </div>
+    <div class="btn-row"><a class="btn btn--go" href="book.html">Book a lesson</a></div>
   </div>
 </section>
 
 <section class="sec sec--white" aria-labelledby="why-h">
-  <div class="container stack">
-    <h2 id="why-h">Why students choose North Star</h2>
-    <ul class="chips">
-      <li class="chip"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-star"/></svg>Judgment-free teaching</li>
-      <li class="chip"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-star"/></svg>Licensed instructors</li>
-      <li class="chip"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-star"/></svg>Flexible scheduling</li>
-      <li class="chip"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-star"/></svg>We come to you</li>
-    </ul>
-    <figure class="quote-slot">
-      <blockquote class="fill fill--block">A review from a student or parent goes here.</blockquote>
-    </figure>
+  <div class="container split split--even why">
+    <div class="stack">
+      <h2 id="why-h">Why students choose North Star</h2>
+      <ul class="chips">
+        <li class="chip"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-star"/></svg>Judgment-free teaching</li>
+        <li class="chip"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-star"/></svg>Licensed instructors</li>
+        <li class="chip"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-star"/></svg>Flexible scheduling</li>
+        <li class="chip"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-star"/></svg>We come to you</li>
+      </ul>
+    </div>
+    <!-- Captions: add <track kind="captions" src="assets/video/student-review.vtt" srclang="en" label="English"> inside the video. -->
+    <div class="video-slot video-slot--live">
+      <video controls playsinline preload="metadata" poster="assets/img/student-review-poster.jpg"><source src="assets/video/student-review.mp4" type="video/mp4"></video>
+    </div>
   </div>
 </section>
 
@@ -257,7 +258,7 @@
   </div>
 </section>
 
-<section class="sec" aria-labelledby="areas-h">
+<section class="sec sec--white" aria-labelledby="areas-h">
   <div class="container split split--even">
     <div class="stack">
       <h2 id="areas-h">Where we pick you up</h2>
@@ -269,12 +270,10 @@
         <li><a href="areas.html#hurst-euless-bedford">Hurst-Euless-Bedford</a></li>
       </ul>
     </div>
-    <figure class="pickup-map">
-      <img src="assets/img/pickup-map.jpg" width="1050" height="1050" loading="lazy" alt="Map of the area around North Richland Hills with a circle showing the 15 miles we pick you up within. It reaches Fort Worth, Keller, Hurst, Euless and Bedford.">
-      <figcaption>Map data © <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap contributors</a>. <a href="https://maps.app.goo.gl/UmK4eycss6RuK5HNA" rel="noopener">Open our location in Google Maps</a></figcaption>
-    </figure>
+    <north-star-pickup-map book-url="book.html" phone="(469) 822-3401" footnote="We also serve families in Irving ISD, Carrollton-Farmers Branch ISD, Burleson ISD, White Settlement ISD and Castleberry ISD."></north-star-pickup-map>
   </div>
 </section>
+<script src="assets/pickup-map/north-star-pickup-map.js" defer></script>
 </main>
 <section class="close" aria-labelledby="close-h">
   <div class="container close__in">

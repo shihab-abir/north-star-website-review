@@ -171,10 +171,10 @@ html:not(.js) .dropdown { display: contents; }
 
 /* --------------------------------------------------------------- facts bar */
 .hero .facts__list { margin-top: var(--space-2xl); border-top: var(--hair) solid var(--color-rule-strong); }
-.facts__list { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.facts__list { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .facts__list li { display: grid; gap: var(--space-2xs); align-content: start; padding: var(--space-lg); border-left: var(--hair) solid var(--color-rule-strong); }
 .facts__list li:first-child { padding-left: 0; border-left: 0; }
-.facts__list strong { font: 800 italic var(--text-price)/1.15 var(--font-display); letter-spacing: -0.02em; color: var(--color-accent-text); }
+.facts__list strong { font: 800 italic clamp(1.5rem, 1vw + 1.1rem, 1.75rem)/1.2 var(--font-display); letter-spacing: -0.02em; color: var(--color-accent-text); }
 .facts__list span { color: var(--color-muted); font-size: var(--text-md); line-height: 1.5; }
 @media (max-width: 60rem) {
   .facts__list { grid-template-columns: minmax(0, 1fr); }
@@ -255,8 +255,6 @@ html:not(.js) .panel + .panel { margin-top: var(--space-3xl); }
 /* ---------------------------------------------------- statement sections */
 .statement { display: grid; gap: var(--space-lg); }
 .statement h2 { max-width: 14ch; }
-.quote-slot { margin-inline: 0; margin-bottom: 0; }
-.quote-slot blockquote { margin: 0; }
 .dl { display: grid; }
 .dl > div { display: grid; grid-template-columns: minmax(0, 12rem) minmax(0, 1fr); gap: var(--space-lg); padding-block: var(--space-md); border-top: var(--hair) solid var(--color-rule-strong); }
 .dl > div:last-child { border-bottom: var(--hair) solid var(--color-rule-strong); }
@@ -297,10 +295,9 @@ html:not(.js) .panel + .panel { margin-top: var(--space-3xl); }
 .cards--col .card { grid-template-columns: auto minmax(0, 1fr); column-gap: var(--space-md); row-gap: var(--space-2xs); align-items: start; }
 .cards--col .card__num { grid-row: span 2; margin-bottom: 0; }
 
-.chips { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-md); }
+.chips { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-md); }
 .chip { display: flex; align-items: center; gap: var(--space-sm); min-height: 58px; padding: var(--space-sm) var(--space-lg); background: var(--color-white); border: var(--hair) solid var(--color-rule-strong); border-radius: var(--radius-pill); font-weight: 500; color: var(--color-heading); }
 .chip .icon { width: 18px; height: 18px; fill: var(--color-accent); stroke: var(--color-accent); }
-@media (max-width: 60rem) { .chips { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 40rem) { .chips { grid-template-columns: minmax(0, 1fr); } }
 
 .video-slot { position: relative; display: grid; place-items: center; aspect-ratio: 16 / 9; width: 100%; overflow: hidden; border: var(--line) dashed var(--color-on-night-2); border-radius: var(--radius-card); background: var(--color-night-2); }
@@ -309,18 +306,19 @@ html:not(.js) .panel + .panel { margin-top: var(--space-3xl); }
 .video-slot__play .icon { width: 28px; height: 28px; margin-left: 3px; fill: currentColor; }
 .video-slot__cap { position: absolute; left: 0; right: 0; bottom: 0; padding: var(--space-md); text-align: center; font-size: var(--text-sm); color: var(--color-on-night-2); }
 
-.video-slot--light { border-color: var(--color-muted); background: var(--color-paper-2); }
-.video-slot--light .video-slot__cap { color: var(--color-muted); }
+.video-slot--live { border: 0; background: var(--color-footer); }
+.video-slot--live video { object-fit: contain; }
+/* the tutorial video stretches to the height of the three step cards beside it */
+.how { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2xl); }
+.how .video-slot { aspect-ratio: auto; }
+@media (max-width: 60rem) { .how { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); } .how .video-slot { aspect-ratio: 16 / 9; } }
+.split.why { align-items: center; }
+north-star-pickup-map { --nsm-orange: var(--color-accent); --nsm-ink: var(--color-ink); --nsm-cream: var(--color-paper); }
 
-.band { padding-block: var(--space-xl); }
+.band { padding-block: var(--space-xl); background: var(--color-paper-2); }
 .band__in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-lg); }
 .band h2 { max-width: none; font-size: var(--text-xl); }
-.band h2 span { color: var(--color-accent); }
-.night + .band { border-top: var(--hair) solid var(--color-ink-2); }
-
-.pickup-map { display: grid; gap: var(--space-sm); margin: 0; }
-.pickup-map img { width: 100%; height: auto; border: var(--hair) solid var(--color-rule-strong); border-radius: var(--radius-card); }
-.pickup-map figcaption { font-size: var(--text-sm); color: var(--color-muted); }
+.band h2 span { color: var(--color-accent-text); }
 
 /* the game: a preview card, and the game itself in a dialog once Play is pressed */
 .game-preview { position: relative; overflow: hidden; background: var(--color-night); border: var(--hair) solid var(--color-rule-strong); border-radius: var(--radius-card); box-shadow: var(--shadow-lg); }
