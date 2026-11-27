@@ -15,7 +15,7 @@
       menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
     });
   }
-  $$('.nav__caret').forEach(function (btn) {
+  $$('.nav__toggle').forEach(function (btn) {
     var panel = document.getElementById(btn.getAttribute('aria-controls'));
     btn.addEventListener('click', function () {
       var open = panel.classList.toggle('is-open');
@@ -101,10 +101,8 @@
   });
 
   var topic = new URLSearchParams(location.search).get('topic');
-  var topicSelect = $('select[name="program"]');
-  if (topic && topicSelect) {
-    Array.prototype.some.call(topicSelect.options, function (o) { if (o.value === topic) { topicSelect.value = topic; return true; } return false; });
-  }
+  var topicRadio = topic && $$('input[name="program"]').filter(function (r) { return r.value === topic; })[0];
+  if (topicRadio) topicRadio.checked = true;
 
   /* the road challenge opens in a dialog once Play is pressed; without scripting the Play link opens the game page */
   $$('[data-play]').forEach(function (play) {
@@ -153,7 +151,7 @@
       if (i === n) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current');
       if (i < n) li.setAttribute('data-done', ''); else li.removeAttribute('data-done');
     });
-    $('.summary__action').hidden = n !== 0;
+    $$('[data-act]').forEach(function (b) { b.hidden = +b.dataset.act !== n; });
     var h = $('h2', steps[n]);
     if (h && !quiet) { h.tabIndex = -1; h.focus({ preventScroll: false }); }
   }
