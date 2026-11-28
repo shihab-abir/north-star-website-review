@@ -137,8 +137,7 @@
   var fmtDate = function (d) { return d.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }); };
 
   /* SAMPLE AVAILABILITY: replace isOpen() and timesFor() with a call to the real scheduling system. */
-  function isOpen(d) { return d > today && d <= last && [2, 4, 6].indexOf(d.getDay()) > -1; }
-  function timesFor(hours) {
+  function isOpen(d) { return d > today && d <= last && [2, 4, 6].indexOf(d.getDay()) > -1; }  function timesFor(hours) {
     var starts = [8, 10, 12, 14, 16];
     return starts.filter(function (h) { return h + (hours || 1) <= 19; });
   }
@@ -181,7 +180,9 @@
     var p = state.pkg;
     $('#when-pkg').textContent = p.name + ', ' + p.length.toLowerCase();
     $('#multi-note').hidden = !p.multi;
-    state.view = new Date(today.getFullYear(), today.getMonth(), 1);
+    // open on the month of the first open day, so the last days of a month do not start on an empty calendar
+    for (var f = new Date(today); !isOpen(f); f.setDate(f.getDate() + 1));
+    state.view = new Date(f.getFullYear(), f.getMonth(), 1);
     drawCal();
     $('#slots-wrap').hidden = true;
     $('#to-3').disabled = true;

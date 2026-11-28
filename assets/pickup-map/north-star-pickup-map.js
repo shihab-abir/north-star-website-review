@@ -4,6 +4,8 @@
  *         <north-star-pickup-map book-url="/book" phone="(469) 822-3401"></north-star-pickup-map>
  * No dependencies. Map data (map-data.js) loads from the same folder when the map scrolls into view.
  * Map data © OpenStreetMap contributors (ODbL).
+ * Website copy: layout edited to the owner's mock (map left, panel right, no panel heading, search pill,
+ * layers as a pop-up on the map). The original is in Service Area Map/web.
  */
 (() => {
   'use strict';
@@ -26,25 +28,27 @@
 *{box-sizing:border-box}
 button,input{font:inherit;color:inherit}
 .nsm{background:var(--cream);border:2px solid var(--line);border-radius:24px;overflow:hidden;display:grid;grid-template-areas:"top" "stage" "bottom";grid-template-columns:minmax(0,1fr)}
-.nsm[data-layout=wide]{grid-template-columns:minmax(300px,360px) minmax(0,1fr);grid-template-rows:auto 1fr;grid-template-areas:"top stage" "bottom stage"}
+.nsm[data-layout=wide]{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);grid-template-rows:auto 1fr;grid-template-areas:"stage top" "stage bottom"}
 .top{grid-area:top;padding:24px 24px 8px}.bottom{grid-area:bottom;padding:8px 24px 24px;display:flex;flex-direction:column;gap:18px}
 .pill{display:inline-block;background:var(--o);color:var(--ink);font:italic 800 12px/1 var(--fd);letter-spacing:.14em;padding:9px 14px;border-radius:99px}
 h2{font:italic 800 clamp(26px,4.2vw,36px)/1.1 var(--fd);margin:14px 0 8px;letter-spacing:0}
 .lead{margin:0 0 16px;font-size:17px;line-height:1.5;color:#444}
-.search{position:relative}
-.search form{display:flex;gap:8px}
-.search input{flex:1;min-width:0;height:52px;border:2px solid var(--mut);border-radius:14px;padding:0 14px;background:#fff;font-size:16px}
+.find{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.find .btn{border-radius:99px}
+.search{position:relative;flex:1 1 220px}
+.search form{position:relative}
+.search input{width:100%;min-width:0;height:48px;border:2px solid var(--mut);border-radius:99px;padding:0 52px 0 18px;background:#fff;font-size:16px}
+.sbtn{position:absolute;right:2px;top:2px;width:44px;height:44px;border:0;border-radius:99px;background:none;cursor:pointer;display:grid;place-items:center}
+.sbtn svg{width:22px;height:22px;stroke:var(--nsm-orange-text,#B24A01);stroke-width:2.6;fill:none;stroke-linecap:round}
 .search input:focus{outline:none;border-color:var(--o);box-shadow:0 0 0 2px var(--o)}
 .btn{min-height:48px;border:0;border-radius:14px;padding:0 18px;font:italic 800 16px/1 var(--fd);cursor:pointer;background:var(--ink);color:var(--cream);display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
-.btn.pri{background:var(--o);color:var(--ink)}
 .btn.out{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
-.btn:focus-visible,.chip:focus-visible,.ctl button:focus-visible,.x:focus-visible,.list button:focus-visible,.stage:focus-visible{outline:3px solid var(--o);outline-offset:2px}
+.btn:focus-visible,.sbtn:focus-visible,.lyrb:focus-visible,.chip:focus-visible,.ctl button:focus-visible,.x:focus-visible,.list button:focus-visible,.stage:focus-visible{outline:3px solid var(--o);outline-offset:2px}
 .sugg{position:absolute;left:0;right:0;top:56px;z-index:20;margin:0;padding:6px;list-style:none;background:#fff;border:2px solid var(--line);border-radius:16px;max-height:280px;overflow:auto}
 .sugg[hidden]{display:none}
 .sugg li{padding:11px 12px;border-radius:10px;cursor:pointer;display:flex;gap:10px;align-items:baseline;font-size:16px}
 .sugg li small{color:var(--mut);font-size:13px}
 .sugg li[aria-selected=true],.sugg li:hover{background:var(--line)}
-.row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;align-items:center}
 .msg{margin:10px 0 0;font-size:15px;color:var(--mut);min-height:1.4em}
 .tiny{font-size:13px;color:var(--mut);margin:6px 0 0}
 h3{font:italic 800 13px/1 var(--fd);letter-spacing:.12em;text-transform:uppercase;margin:0 0 10px;color:var(--ink)}
@@ -55,6 +59,11 @@ h3{font:italic 800 13px/1 var(--fd);letter-spacing:.12em;text-transform:uppercas
 .layers label{display:flex;align-items:center;gap:10px;min-height:36px;cursor:pointer;font-size:16px}
 .layers input{width:20px;height:20px;accent-color:var(--o)}
 .layers svg{width:22px;height:22px;flex:none}
+.lyr{left:12px;bottom:34px}
+.lyrb{display:grid;gap:6px;justify-items:center;width:44px;padding:8px 0;border:0;border-radius:14px;background:var(--cream);cursor:pointer}
+.lyrb svg{width:20px;height:20px}
+.lyrp{position:absolute;left:0;bottom:calc(100% + 8px);width:250px;padding:14px 16px 10px;background:var(--cream);border-radius:16px;box-shadow:0 2px 14px rgba(0,0,0,.3)}
+.lyrp[hidden]{display:none}
 details summary{cursor:pointer;font:italic 800 14px/1 var(--fd);min-height:40px;display:flex;align-items:center}
 .list{display:flex;flex-wrap:wrap;gap:6px 6px;margin:4px 0 12px}
 .list h4{flex-basis:100%;margin:8px 0 2px;font-size:13px;color:var(--mut);font-weight:700}
@@ -63,7 +72,7 @@ details summary{cursor:pointer;font:italic 800 14px/1 var(--fd);min-height:40px;
 .stage{grid-area:stage;position:relative;background:#4a4948;overflow:hidden;aspect-ratio:1/1;max-height:88vh;min-height:360px;width:100%;user-select:none;-webkit-user-select:none;touch-action:pan-x pan-y;cursor:grab;-webkit-tap-highlight-color:transparent}
 .stage.zoomed{touch-action:none}.stage.drag{cursor:grabbing}
 .nsm[data-layout=narrow] .stage{aspect-ratio:1/1.18}
-.nsm[data-layout=wide] .stage{aspect-ratio:auto;height:clamp(560px,88vh,840px);align-self:start;position:sticky;top:0;max-height:none}
+.nsm[data-layout=wide] .stage{aspect-ratio:auto;height:clamp(520px,72vh,680px);align-self:start;position:sticky;top:0;max-height:none}
 .base{position:absolute;left:0;top:0;transform-origin:0 0;--rs:1}
 .base svg{display:block}
 .base .ter{stroke:#D2D2D2;stroke-width:calc(1.5px*var(--rs));opacity:.75}
@@ -126,7 +135,7 @@ details summary{cursor:pointer;font:italic 800 14px/1 var(--fd);min-height:40px;
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .nsm.fs{position:fixed;inset:0;z-index:2147483000;border-radius:0;border:0;height:100dvh;display:flex;flex-direction:column;overflow:auto}
 .nsm.fs[data-layout=wide]{display:grid;grid-template-rows:auto 1fr;overflow:hidden}
-.nsm.fs .stage{flex:1;aspect-ratio:auto;max-height:none;min-height:0;height:auto}
+.nsm.fs .stage{flex:1;aspect-ratio:auto;max-height:none;min-height:0;height:auto;align-self:stretch}
 .nsm.fs[data-layout=narrow] .lead,.nsm.fs[data-layout=narrow] .pill,.nsm.fs[data-layout=narrow] h2,.nsm.fs[data-layout=narrow] .bottom{display:none}
 .nsm.fs[data-layout=narrow] .top{padding:12px}
 .nsm.fs[data-layout=wide] .bottom{overflow:auto}
@@ -141,9 +150,16 @@ details summary{cursor:pointer;font:italic 800 14px/1 var(--fd);min-height:40px;
     full: '<svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>',
     shrink: '<svg viewBox="0 0 24 24"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>',
     close: '<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+    search: '<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16.500 16.500L21 21"/></svg>',
     pin: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 21s-6-5.6-6-11a6 6 0 0 1 12 0c0 5.400-6 11-6 11z"/><circle cx="12" cy="10" r="2"/></svg>'
   };
   const STAR = (r, cls) => `<path class="${cls}" d="M0 ${-r}L${r * .28} ${-r * .28}L${r} 0L${r * .28} ${r * .28}L0 ${r}L${-r * .28} ${r * .28}L${-r} 0L${-r * .28} ${-r * .28}Z"/>`;
+  const LYR = {
+    school: '<svg viewBox="-12 -12 24 24"><circle r="9" fill="#FFFAF2"/><circle r="6" fill="#1E1E1E" stroke="#FE6E02" stroke-width="3"/></svg>',
+    landmark: `<svg viewBox="-12 -12 24 24"><circle r="11" fill="#1E1E1E"/>${STAR(7, 'lm-star')}</svg>`,
+    shield: '<svg viewBox="0 0 24 24"><rect x="1" y="6" width="22" height="12" rx="4" fill="#1E1E1E"/></svg>',
+    minor: '<svg viewBox="0 0 24 24"><text x="12" y="17" text-anchor="middle" font-size="14" font-style="italic" font-weight="700" fill="#444">Aa</text></svg>'
+  };
 
   const svgEl = (tag, attrs = {}, parent, text) => {
     const e = document.createElementNS(NS, tag);
@@ -162,14 +178,14 @@ details summary{cursor:pointer;font:italic 800 14px/1 var(--fd);min-height:40px;
       if (this.started) return;
       this.started = true;
       this.attachShadow({ mode: 'open' });
-      this.shadowRoot.innerHTML = `<style>${CSS}</style><div class="nsm" data-layout="narrow"><div class="sr" aria-live="polite" id="live"></div><div class="top"><span class="pill">FREE PICK-UP</span><h2>We come to you, within 15 miles.</h2><p class="lead">Free pick-up from home or school, anywhere inside the orange ring. Type an address to check yours.</p><p class="msg" style="min-height:3em">Loading the map…</p></div><div class="stage" tabindex="0" role="group" aria-label="Map of the 15-mile free pick-up zone"></div></div>`;
+      this.shadowRoot.innerHTML = `<style>${CSS}</style><div class="nsm" data-layout="narrow"><div class="sr" aria-live="polite" id="live"></div><div class="top"><span class="pill">FREE PICK-UP</span><p class="msg" style="min-height:3em">Loading the map…</p></div><div class="stage" tabindex="0" role="group" aria-label="Map of the 15-mile free pick-up zone"></div></div>`;
       const go = () => this.init().catch(e => { this.shadowRoot.querySelector('.msg').textContent = 'The map could not load. Please call us and we will check your address.'; console.error(e); });
       if ('IntersectionObserver' in window) {
         this.io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { this.io.disconnect(); go(); } }, { rootMargin: '300px' });
         this.io.observe(this);
       } else go();
     }
-    disconnectedCallback() { this.io && this.io.disconnect(); this.ro && this.ro.disconnect(); }
+    disconnectedCallback() { this.io && this.io.disconnect(); this.ro && this.ro.disconnect(); this.outside && document.removeEventListener('click', this.outside); }
 
     async init() {
       const D = this.D = await loadData(this.getAttribute('data-src') || new URL('map-data.js', SELF || location.href).href);
@@ -198,26 +214,26 @@ details summary{cursor:pointer;font:italic 800 14px/1 var(--fd);min-height:40px;
     template() {
       const o = this.opt;
       return `<div class="sr" aria-live="polite" id="live"></div>
-<div class="top"><span class="pill">FREE PICK-UP</span><h2>We come to you, within 15 miles.</h2>
-<p class="lead">Free pick-up from home or school, anywhere inside the orange ring. Check your address below.</p>
-<div class="search"><form role="search" autocomplete="off"><input type="search" class="q" aria-label="Search a city, school or address" placeholder="${o.address ? 'City, school or address' : 'City, school or landmark'}" aria-autocomplete="list" aria-controls="sg" aria-expanded="false" enterkeyhint="search"><button class="btn pri" type="submit">Check</button></form><ul class="sugg" id="sg" role="listbox" hidden></ul></div>
-<div class="row"><button class="btn out loc" type="button">${ICON.pin} Use my location</button></div>
+<div class="top"><span class="pill">FREE PICK-UP</span>
+<div class="find"><div class="search"><form role="search" autocomplete="off"><input type="search" class="q" aria-label="Search a city, school or address" placeholder="${o.address ? 'City, school or address' : 'City, school or landmark'}" aria-autocomplete="list" aria-controls="sg" aria-expanded="false" enterkeyhint="search"><button class="sbtn" type="submit" aria-label="Check this place">${ICON.search}</button></form><ul class="sugg" id="sg" role="listbox" hidden></ul></div>
+<button class="btn out loc" type="button">${ICON.pin} Use my location</button></div>
 <p class="msg" aria-live="polite"></p>${o.address ? '<p class="tiny">Address checks use OpenStreetMap search. Distance is in a straight line.</p>' : '<p class="tiny">Distance is in a straight line.</p>'}</div>
 <div class="stage" tabindex="0" role="group" aria-label="Map of the 15-mile free pick-up zone. Arrow keys move the map, plus and minus zoom, 0 resets.">
  <div class="base"></div><svg class="over"><g class="shields"></g><g class="linkg"></g><g class="items"></g><g class="pin" display="none"></g><g class="badge"></g></svg>
  <div class="ui compass" aria-hidden="true">N<svg viewBox="0 0 30 44"><path d="M15 0l5 20-5 4-5-4z" fill="#FE6E02"/><path d="M15 24l5-4-5 24-5-24z" fill="#FFFAF2" opacity=".9"/></svg></div>
  <div class="ui ctl"><button type="button" data-a="in" aria-label="Zoom in">${ICON.plus}</button><button type="button" data-a="out" aria-label="Zoom out">${ICON.minus}</button><button type="button" data-a="reset" aria-label="Show the whole pick-up zone">${ICON.home}</button><button type="button" data-a="fs" aria-label="Full screen" aria-pressed="false">${ICON.full}</button></div>
+ <div class="ui lyr"><button class="lyrb" type="button" aria-expanded="false" aria-controls="lyrp" aria-label="Show on map">${LYR.school}${LYR.landmark}${LYR.shield}${LYR.minor}</button>
+ <div class="lyrp" id="lyrp" hidden><h3>Show on map</h3><div class="layers">
+<label><input type="checkbox" data-layer="school" checked>${LYR.school}High schools</label>
+<label><input type="checkbox" data-layer="landmark" checked>${LYR.landmark}Landmarks</label>
+<label><input type="checkbox" data-layer="shield" checked>${LYR.shield}Highway numbers</label>
+<label><input type="checkbox" data-layer="minor" checked>${LYR.minor}Smaller towns</label></div></div></div>
  <div class="ui hint" role="note"></div>
  <div class="ui scale"><span></span><i></i></div>
  <div class="ui attr">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors</div>
  <div class="ui card" hidden><button class="x" type="button" aria-label="Close">${ICON.close}</button><h5></h5><p class="sub"></p><div class="chipline"></div><p class="n"></p><div class="cta"></div></div>
 </div>
 <div class="bottom"><div><h3>School district</h3><div class="chips" role="group" aria-label="Highlight a school district">${Object.entries(this.D.isd).map(([k, v]) => `<button class="chip" type="button" aria-pressed="false" data-isd="${k}">${esc(v)}</button>`).join('')}</div>${o.foot ? `<p class="tiny">${esc(o.foot)}</p>` : ''}</div>
-<div><h3>Show on map</h3><div class="layers">
-<label><input type="checkbox" data-layer="school" checked><svg viewBox="-12 -12 24 24"><circle r="9" fill="#FFFAF2"/><circle r="6" fill="#1E1E1E" stroke="#FE6E02" stroke-width="3"/></svg>High schools</label>
-<label><input type="checkbox" data-layer="landmark" checked><svg viewBox="-12 -12 24 24"><circle r="11" fill="#1E1E1E"/>${STAR(7, 'lm-star')}</svg>Landmarks</label>
-<label><input type="checkbox" data-layer="shield" checked><svg viewBox="0 0 24 24"><rect x="1" y="6" width="22" height="12" rx="4" fill="#1E1E1E"/></svg>Highway numbers</label>
-<label><input type="checkbox" data-layer="minor" checked><svg viewBox="0 0 24 24"><text x="12" y="17" text-anchor="middle" font-size="14" font-style="italic" font-weight="700" fill="#444">Aa</text></svg>Smaller towns</label></div></div>
 <details><summary>Browse all places</summary><div class="list"></div></details></div>`;
     }
 
@@ -647,6 +663,12 @@ details summary{cursor:pointer;font:italic 800 14px/1 var(--fd);min-height:40px;
         if (b.closest('.sugg')) return this.pickSugg(b);
         if (b.classList.contains('loc')) return this.locate();
       });
+      const lyr = root.querySelector('.lyr'), lb = lyr.querySelector('.lyrb'), lp = lyr.querySelector('.lyrp');
+      const lyrOpen = on => { lp.hidden = !on; lb.setAttribute('aria-expanded', String(on)); };
+      lb.addEventListener('click', () => lyrOpen(lp.hidden));
+      lyr.addEventListener('keydown', e => { if (e.key === 'Escape') { lyrOpen(false); lb.focus(); } });
+      this.outside = e => { if (!e.composedPath().includes(lyr)) lyrOpen(false); };
+      document.addEventListener('click', this.outside);
       root.querySelector('form').addEventListener('submit', e => { e.preventDefault(); this.submit(); });
       const q = root.querySelector('.q');
       q.addEventListener('input', () => { this.renderSugg(); this.setMsg(''); });
