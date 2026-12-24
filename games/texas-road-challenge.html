@@ -167,7 +167,7 @@ input[aria-invalid="true"],select[aria-invalid="true"]{border-color:var(--bad)}
   <p class="foot" id="foot"></p>
 </div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" integrity="sha512-dLxUelApnYxpLt6K2iomGngnHO83iUvZytA3YjDUCjT0HDOHKXnVYdf3hU4JjM8uEhxf9nD1/ey98U3t2vZ0qQ==" crossorigin="anonymous"></script>
 <script>
 /* ============ SETUP ============ */
 const CONFIG = {
@@ -1245,7 +1245,7 @@ const R = LEVELS.map(() => ({ answers: {}, best: null, passed: false, pts: 0 }))
 
 $("foot").textContent = `${CONFIG.academyName} · Rules summarized from the Texas Driver Handbook, Texas DPS, and the Texas Transportation Code. Laws change; confirm details with Texas DPS before testing.`;
 function setPts() { $("pts").innerHTML = `${points.toLocaleString()} <span>pts</span>`; }
-function tell(type, data) { try { if (window.parent !== window) window.parent.postMessage({ source: "texas-road-challenge", type, data }, "*"); } catch (e) {} }
+function tell(type, data) { try { if (window.parent !== window) window.parent.postMessage({ source: "texas-road-challenge", type, data }, location.origin); } catch (e) {} }
 function unlocked(k) { return k === 0 || (R[k - 1].passed && !!lead); }
 let fadeT = 0;
 function scene(id) {
