@@ -148,6 +148,26 @@ html:not(.js) .dropdown { display: contents; }
   .js .mbar-late:not(.mbar-on) { padding-bottom: 0; }
 }
 
+/* student videos: a row that scrolls and snaps; arrows appear only when there is more than fits */
+.reviews__head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-md); }
+.reviews__nav { display: flex; gap: var(--space-2xs); }
+.reviews__nav[hidden] { display: none; }
+.reviews__btn { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; border: var(--line) solid var(--color-heading); border-radius: 50%; background: transparent; color: var(--color-heading); cursor: pointer; }
+.reviews__btn:hover { background: var(--color-heading); color: var(--color-white); }
+.reviews__btn--prev .icon { transform: rotate(90deg); }
+.reviews__btn--next .icon { transform: rotate(-90deg); }
+.reviews__track { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 2 * var(--space-lg)) / 3); justify-content: safe center; gap: var(--space-lg); margin-inline: 0; margin-bottom: 0; padding: 0 0 var(--space-xs); list-style: none; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: thin; }
+.reviews__track:has(> :only-child) { grid-auto-columns: min(100%, 32rem); }
+.review { display: grid; align-content: start; gap: var(--space-xs); scroll-snap-align: start; }
+.review__frame { position: relative; display: grid; place-items: center; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; border: 0; border-radius: var(--radius-card); background: var(--color-footer); }
+.review__frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.review__frame .video-slot__play { position: relative; }
+.review__frame:focus-visible { outline-offset: -3px; }
+.review__title { justify-self: center; font-size: var(--text-md); text-align: center; }
+@media (max-width: 60rem) { .reviews__track { grid-auto-columns: calc((100% - var(--space-lg)) / 2); } }
+@media (max-width: 40rem) { .reviews__track { grid-auto-columns: 85%; } }
+@media (prefers-reduced-motion: no-preference) { .reviews__track { scroll-behavior: smooth; } }
+
 /* ------------------------------------------------------------------- hero */
 .hero { padding-block: var(--space-3xl) var(--space-2xl); }
 .hero__grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: var(--space-2xl); align-items: center; }
@@ -157,33 +177,45 @@ html:not(.js) .dropdown { display: contents; }
 .hero__svg { display: block; width: 100%; height: auto; overflow: visible; }
 .hero__pause { position: relative; margin-top: calc(-1 * var(--space-xl)); display: flex; justify-content: flex-end; align-items: center; gap: var(--space-2xs); min-height: 2.75rem; font-size: var(--text-sm); color: var(--color-muted); }
 .hero__pause input { accent-color: var(--color-accent); }
-/* the four icons are links: they float out of step, and hold still under the pointer or keyboard focus */
-.hot__float { animation: float 3.6s ease-in-out calc(var(--n) * -0.9s) infinite alternate; }
+/* the four icons are links: each hops in turn, and holds still under the pointer or keyboard focus */
+.hot__float { animation: hop 1.6s calc(var(--n) * 0.4s - 1.6s) infinite; }
 .hot__hit { fill: transparent; }
-.hot__label { transform-box: fill-box; transform-origin: center; transform: scale(1.2); }
 .hot:hover .hot__float, .hot:focus-visible .hot__float { animation-play-state: paused; }
 .hot:is(:hover, :focus-visible) .hot__label > rect:nth-child(2) { stroke: var(--color-accent); stroke-width: 2.5px; }
 .hot:focus-visible { outline: none; }
 .hot:focus-visible .hot__hit { stroke: var(--color-accent-text); stroke-width: 3px; }
-@keyframes float { from { transform: translateY(3px); } to { transform: translateY(-5px); } }
-/* the conversation in the car: eight bubbles, one at a time, 2.75s each */
-.say { opacity: 0; transform-box: view-box; animation: say 22s calc(var(--i) * 2.75s) infinite; }
-.say--student { transform-origin: 354px 504px; }
-.say--coach { transform-origin: 398px 508px; }
+@keyframes hop { 0%, 56%, 100% { transform: translateY(0); } 18% { transform: translateY(-16px); } 33% { transform: translateY(2px); } 45% { transform: translateY(-6px); } }
+/* the drive: the car stays put and the world goes by. Every distance here comes from one road speed, set in tools/hero.py */
+.drive { animation: drive var(--t) linear infinite; }
+.dash { animation: dash var(--t) linear infinite; }
+.spin { animation: spin var(--t) linear infinite; }
+.bob { animation: bob 0.45s ease-in-out infinite alternate; }
+.wind > * { animation: wind 0.9s calc(var(--i) * 0.3s - 0.9s) linear infinite; }
+@keyframes drive { to { transform: translateX(var(--p)); } }
+@keyframes dash { to { stroke-dashoffset: -80px; } }
+@keyframes spin { to { transform: rotate(-360deg); } }
+@keyframes bob { to { transform: translateY(1.8px); } }
+@keyframes wind { 0% { opacity: 0; transform: translateX(-10px); } 30% { opacity: 0.9; } 100% { opacity: 0; transform: translateX(46px); } }
+/* the conversation in the car: the student speaks, the instructor's answer joins and stays. Four exchanges, 5.5s each */
+.say { opacity: 0; transform-box: view-box; animation: say 22s calc(var(--i) * 5.5s) infinite; }
+.say--student { transform-origin: 357px 506px; }
+.say--coach { transform-origin: 385px 509px; animation-name: answer; }
 .say__pop { transform-box: view-box; transform-origin: inherit; }
-.say__text { font: italic 800 17px var(--font-display); fill: var(--color-ink); text-anchor: middle; }
-@keyframes say { 0% { opacity: 0; translate: 0 6px; } 1.5%, 11.5% { opacity: 1; translate: 0 0; } 12.5%, 100% { opacity: 0; translate: 0 0; } }
-.hero__art:has(.hero__pause input:checked) :is(.hot__float, .say) { animation-play-state: paused; }
+.say__text { font: italic 800 25px var(--font-display); fill: var(--color-ink); text-anchor: middle; }
+@keyframes say { 0% { opacity: 0; translate: 0 6px; } 1.5%, 23% { opacity: 1; translate: 0 0; } 24.5%, 100% { opacity: 0; translate: 0 0; } }
+@keyframes answer { 0%, 7% { opacity: 0; translate: 0 6px; } 8.5%, 23% { opacity: 1; translate: 0 0; } 24.5%, 100% { opacity: 0; translate: 0 0; } }
+.hero__art:has(.hero__pause input:checked) .hero__svg * { animation-play-state: paused; }
 @media (max-width: 47.9375rem) {
-  .hot__label { transform: scale(1.5); }
-  .say__pop { transform: scale(1.35); }
+  .hot__label { transform-box: fill-box; transform-origin: center; transform: scale(1.1); }
+  /* bigger type on a phone; the 30px drop keeps a wide bubble off the License label, with the tail still on its speaker */
+  .say__pop { transform: translateY(30px) scale(1.18); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .hot__float, .say { animation: none; }
+  .hero__svg * { animation: none; }
+  .wind { display: none; }
   .say:nth-child(-n + 2) { opacity: 1; }
   .hero__pause { display: none; }
 }
-@media (prefers-reduced-motion: reduce) and (max-width: 47.9375rem) { .say:first-child { translate: 0 -30px; } }
 @media (max-width: 60rem) {
   .hero { padding-block: var(--space-xl) var(--space-2xl); }
   .hero__grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }

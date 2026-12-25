@@ -122,6 +122,44 @@
     dlg.addEventListener('close', function () { var f = $('iframe', dlg); if (f) f.parentNode.removeChild(f); });
   });
 
+  /* student videos: arrows move the row one card and wrap at either end */
+  $$('.reviews').forEach(function (box) {
+    var track = $('.reviews__track', box), nav = $('.reviews__nav', box);
+    var fit = function () { nav.hidden = track.scrollWidth <= track.clientWidth + 1; };
+    fit();
+    window.addEventListener('resize', fit);
+    $$('button', nav).forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var dir = Number(btn.getAttribute('data-dir'));
+        var max = track.scrollWidth - track.clientWidth;
+        var to = track.scrollLeft + dir * (track.firstElementChild.offsetWidth + parseFloat(getComputedStyle(track).columnGap));
+        if (dir > 0 && track.scrollLeft >= max - 2) to = 0;
+        if (dir < 0 && track.scrollLeft <= 2) to = max;
+        track.scrollTo({ left: to });
+      });
+    });
+  });
+
+  /* a video loads from YouTube only when someone presses play, one at a time. From a folder on disk
+     YouTube refuses to embed, so there the link just opens YouTube */
+  var playing;
+  $$('[data-video]').forEach(function (link) {
+    link.addEventListener('click', function (e) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || location.protocol === 'file:') return;
+      e.preventDefault();
+      if (playing) playing.frame.parentNode.replaceChild(playing.link, playing.frame);
+      var f = document.createElement('iframe');
+      f.className = 'review__frame';
+      f.title = link.getAttribute('data-title');
+      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      f.referrerPolicy = 'strict-origin-when-cross-origin';
+      f.src = 'https://www.youtube-nocookie.com/embed/' + link.getAttribute('data-video') + '?autoplay=1&rel=0';
+      link.parentNode.replaceChild(f, link);
+      f.focus();
+      playing = { frame: f, link: link };
+    });
+  });
+
   /* ------------------------------------------------------------ booking
      A working prototype of the three-step flow. Availability is generated here as a sample;
      the real calendar and the card form plug in where the comments say so. */
